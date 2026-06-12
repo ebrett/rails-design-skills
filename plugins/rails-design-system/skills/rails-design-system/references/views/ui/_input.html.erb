@@ -1,0 +1,12 @@
+<%# rails-design-system — UI Input
+    render "ui/input", name: "user[email]", type: "email", value: @user.email, placeholder: "you@example.com"
+    Inside a form_with: render "ui/input", name: form.field_name(:email), id: ...  — or pass `form:` + `field:` below.
+%>
+<%# locals: (name: nil, id: nil, type: "text", value: nil, placeholder: nil, required: false, disabled: false, form: nil, field: nil, data: {}, extra: nil) %>
+<% if form && field %>
+  <%= form.text_field field, type: type, value: value, placeholder: placeholder,
+        required: required, disabled: disabled, data: data, class: ui_field_classes(extra: extra) %>
+<% else %>
+  <%= tag.input type: type, name: name, id: id, value: value, placeholder: placeholder,
+        required: required, disabled: disabled, data: data, class: ui_field_classes(extra: extra) %>
+<% end %>

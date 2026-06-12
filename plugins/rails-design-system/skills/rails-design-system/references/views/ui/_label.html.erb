@@ -1,0 +1,5 @@
+<%# rails-design-system — UI Label
+    render "ui/label", text: "Email", for_id: "user_email"
+%>
+<%# locals: (text:, for_id: nil, extra: nil) %>
+<%= tag.label text, for: for_id, class: ui_label_classes(extra: extra) %>

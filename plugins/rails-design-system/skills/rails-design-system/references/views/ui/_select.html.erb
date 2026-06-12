@@ -1,0 +1,14 @@
+<%# rails-design-system — UI Select
+    render "ui/select", name: "user[role]", options: [["Admin","admin"],["Member","member"]], selected: "member"
+    `options` is anything options_for_select accepts. Inside a form: pass `form:` + `field:`.
+%>
+<%# locals: (name: nil, id: nil, options:, selected: nil, include_blank: false, required: false, disabled: false, form: nil, field: nil, data: {}, extra: nil) %>
+<% if form && field %>
+  <%= form.select field, options_for_select(options, selected),
+        { include_blank: include_blank },
+        { required: required, disabled: disabled, data: data, class: ui_field_classes(extra: "pr-8 #{extra}") } %>
+<% else %>
+  <%= select_tag name, options_for_select(options, selected),
+        id: id, include_blank: include_blank, required: required, disabled: disabled,
+        data: data, class: ui_field_classes(extra: "pr-8 #{extra}") %>
+<% end %>

@@ -1,0 +1,15 @@
+<%# rails-design-system:start %>
+<%# Theme boot: resolve saved/system preference and set .dark on <html> before
+    paint, so there's no light-mode flash before Stimulus connects. Mirrors the
+    storage key + rules in theme_controller.js. Keep this above stylesheet/JS tags. %>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("rds-theme"); // "light" | "dark" | null
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved === null && prefersDark);
+      document.documentElement.classList.toggle("dark", dark);
+    } catch (e) { /* localStorage blocked — fall through to light */ }
+  })();
+</script>
+<%# rails-design-system:end %>

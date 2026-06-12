@@ -1,0 +1,24 @@
+{
+  "name": "rails-design-skills",
+  "owner": {
+    "name": "ebrett",
+    "url": "https://github.com/ebrett"
+  },
+  "metadata": {
+    "description": "Claude Code skills for designing and building Rails 8 + Hotwire (Turbo/Stimulus) applications."
+  },
+  "plugins": [
+    {
+      "name": "rails-design-system",
+      "source": "./plugins/rails-design-system",
+      "description": "Scaffolds an opinionated design system into a Rails 8 + Hotwire app: ERB UI partials, a UiHelper, Stimulus controllers, Tailwind v4 tokens, and a living reference page.",
+      "author": {
+        "name": "ebrett",
+        "url": "https://github.com/ebrett"
+      },
+      "homepage": "https://github.com/ebrett/rails-design-skills",
+      "category": "design",
+      "tags": ["design", "design-system", "ui", "rails", "hotwire", "tailwind", "stimulus"]
+    }
+  ]
+}

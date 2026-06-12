@@ -1,0 +1,71 @@
+/* rails-design-system — semantic design tokens + base styles.
+   Appended to your Tailwind v4 entry CSS (after `@import "tailwindcss";`).
+
+   In Tailwind v4, declaring `--color-page` etc. inside `@theme` makes Tailwind
+   generate utilities: `bg-page`, `text-ink-display`, `border-hairline`, …
+   The `.dark { --color-…: … }` overrides re-point those same variables in dark
+   scope, so utilities swap automatically — no per-element `dark:` on tokens.
+
+   Dark mode requires the class-based variant. If it isn't already in your entry
+   CSS, the skill adds this line right after the tailwindcss import:
+     @custom-variant dark (&:where(.dark, .dark *));
+
+   Rebrand by editing the values below — every UI partial and the reference page
+   reference only these semantic names, so changes flow everywhere. */
+
+@theme {
+  /* Semantic colors — light values (also the utility-generating defaults) */
+  --color-page:          #ffffff; /* app background */
+  --color-surface:       #f8fafc; /* raised panels, cards, table headers */
+  --color-hairline:      #e2e8f0; /* borders, dividers */
+  --color-ink-body:      #334155; /* body text */
+  --color-ink-display:   #0f172a; /* headings, high-emphasis text */
+  --color-ink-muted:     #64748b; /* secondary text, placeholders, captions */
+  --color-accent:        #4f46e5; /* primary actions, links, focus */
+  --color-accent-faded:  #eef2ff; /* accent tint — chips, hover wash */
+  --color-accent-darker: #4338ca; /* accent hover/active */
+  --color-signal:        #f59e0b; /* attention — warnings, highlights */
+  --color-signal-faded:  #fffbeb; /* signal tint — callout backgrounds */
+  --color-signal-darker: #b45309; /* signal text on light */
+
+  /* Typography */
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans:    "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Dark-mode token overrides. Requires `.dark` on <html> (boot script + theme
+   toggle handle that). Utilities built from the vars above swap automatically. */
+.dark {
+  --color-page:          #020617;
+  --color-surface:       #0f172a;
+  --color-hairline:      #1e293b;
+  --color-ink-body:      #e2e8f0;
+  --color-ink-display:   #f8fafc;
+  --color-ink-muted:     #94a3b8;
+  --color-accent:        #6366f1;
+  --color-accent-faded:  #1e1b4b;
+  --color-accent-darker: #818cf8;
+  --color-signal:        #fbbf24;
+  --color-signal-faded:  #2f2616;
+  --color-signal-darker: #fcd34d;
+}
+
+/* App-wide base. Body uses the sans token; headings use the display token. */
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { font-family: var(--font-sans); color: var(--color-ink-body); background: var(--color-page); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); color: var(--color-ink-display); letter-spacing: -0.01em; }
+
+/* Long-form prose block. Wrap rendered markdown / rich text in
+   `<div class="body-content">…</div>` to get sensible vertical rhythm. */
+.body-content { color: var(--color-ink-body); line-height: 1.7; }
+.body-content > * + * { margin-top: 1rem; }
+.body-content h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2rem; }
+.body-content h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }
+.body-content a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.body-content a:hover { color: var(--color-accent-darker); }
+.body-content ul { list-style: disc; padding-left: 1.25rem; }
+.body-content ol { list-style: decimal; padding-left: 1.25rem; }
+.body-content code { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-surface); border: 1px solid var(--color-hairline); border-radius: 0.25rem; padding: 0.1rem 0.35rem; }
+.body-content blockquote { border-left: 3px solid var(--color-accent); background: var(--color-surface); padding: 0.75rem 1rem; }

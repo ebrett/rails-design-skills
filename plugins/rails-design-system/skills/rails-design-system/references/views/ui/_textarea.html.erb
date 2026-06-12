@@ -1,0 +1,11 @@
+<%# rails-design-system — UI Textarea
+    render "ui/textarea", name: "message[body]", rows: 4, placeholder: "Write a message…"
+%>
+<%# locals: (name: nil, id: nil, value: nil, rows: 4, placeholder: nil, required: false, disabled: false, form: nil, field: nil, data: {}, extra: nil) %>
+<% if form && field %>
+  <%= form.text_area field, rows: rows, value: value, placeholder: placeholder,
+        required: required, disabled: disabled, data: data, class: ui_field_classes(extra: extra) %>
+<% else %>
+  <%= tag.textarea value, name: name, id: id, rows: rows, placeholder: placeholder,
+        required: required, disabled: disabled, data: data, class: ui_field_classes(extra: extra) %>
+<% end %>

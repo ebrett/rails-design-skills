@@ -1,0 +1,6 @@
+<%# rails-design-system — UI Badge
+    render "ui/badge", label: "Active", variant: :success
+    Variants: :neutral :accent :signal :success :danger
+%>
+<%# locals: (label:, variant: :neutral, extra: nil) %>
+<%= tag.span label, class: ui_badge_classes(variant: variant, extra: extra) %>

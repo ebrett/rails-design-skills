@@ -1,0 +1,15 @@
+<%# rails-design-system — UI Callout
+    render "ui/callout", title: "Heads up", body: "Saved changes apply immediately.", variant: :signal
+    For rich content, render as a layout:
+      <%%= render layout: "ui/callout", locals: { variant: :info } do %>…HTML…<%% end %>
+    Variants: :info :signal :success :danger
+%>
+<%# locals: (title: nil, body: nil, variant: :info, extra: nil) %>
+<div class="<%= ui_callout_classes(variant: variant, extra: extra) %>">
+  <% if title.present? %><p class="font-semibold text-ink-display mb-1"><%= title %></p><% end %>
+  <% if block_given? %>
+    <div class="body-content"><%= yield %></div>
+  <% elsif body.present? %>
+    <p><%= body %></p>
+  <% end %>
+</div>

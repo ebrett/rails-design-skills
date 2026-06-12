@@ -1,0 +1,10 @@
+<%# rails-design-system — UI Radio (with inline label)
+    render "ui/radio", name: "user[plan]", value: "pro", label: "Pro", checked: true
+%>
+<%# locals: (name:, value:, label:, id: nil, checked: false, disabled: false, data: {}, extra: nil) %>
+<% id ||= "#{name}_#{value}".parameterize.underscore %>
+<label class="<%= class_names("inline-flex items-center gap-2 text-sm text-ink-body select-none", "opacity-50" => disabled, extra => extra.present?) %>">
+  <%= tag.input type: "radio", name: name, id: id, value: value, checked: checked, disabled: disabled, data: data,
+        class: "h-4 w-4 border-hairline text-accent focus:ring-2 focus:ring-accent focus:ring-offset-page" %>
+  <span><%= label %></span>
+</label>

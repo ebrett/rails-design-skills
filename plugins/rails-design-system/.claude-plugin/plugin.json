@@ -1,0 +1,10 @@
+{
+  "name": "rails-design-system",
+  "description": "Scaffolds an opinionated design system into a Rails 8 + Hotwire app: ERB UI partials, a UiHelper, Stimulus controllers, Tailwind v4 tokens, and a living reference page.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ebrett",
+    "url": "https://github.com/ebrett"
+  },
+  "homepage": "https://github.com/ebrett/rails-design-skills"
+}

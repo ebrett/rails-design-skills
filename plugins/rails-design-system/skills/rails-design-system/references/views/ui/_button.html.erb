@@ -1,0 +1,12 @@
+<%# rails-design-system — UI Button
+    render "ui/button", label: "Save", variant: :primary, size: :md
+    render "ui/button", label: "Settings", href: settings_path, variant: :secondary
+    Variants: :primary :secondary :ghost :danger :link  ·  Sizes: :sm :md :lg
+%>
+<%# locals: (label:, variant: :primary, size: :md, href: nil, type: "button", disabled: false, data: {}, extra: nil) %>
+<% classes = ui_button_classes(variant: variant, size: size, extra: extra) %>
+<% if href %>
+  <%= link_to label, href, class: classes, data: data %>
+<% else %>
+  <%= button_tag label, type: type, class: classes, disabled: disabled, data: data %>
+<% end %>

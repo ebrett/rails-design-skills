@@ -1,0 +1,21 @@
+<%# rails-design-system — UI Dropdown (Stimulus)
+    Render as a layout; the block is the menu's items:
+      <%%= render layout: "ui/dropdown", locals: { label: "Actions" } do %>
+        <%%= link_to "Edit", "#", class: "block px-3 py-2 text-sm text-ink-body hover:bg-surface", role: "menuitem" %>
+        <%%= link_to "Delete", "#", class: "block px-3 py-2 text-sm text-red-600 hover:bg-surface", role: "menuitem" %>
+      <%% end %>
+%>
+<%# locals: (label:, align: :left) %>
+<% menu_align = align.to_sym == :right ? "right-0" : "left-0" %>
+<div data-controller="dropdown" class="relative inline-block text-left">
+  <button type="button" data-action="dropdown#toggle" data-dropdown-target="trigger"
+          aria-haspopup="true" aria-expanded="false"
+          class="<%= ui_button_classes(variant: :secondary, size: :md) %>">
+    <%= label %>
+    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 7.5l4.5 4.5 4.5-4.5z"/></svg>
+  </button>
+  <div data-dropdown-target="menu" role="menu"
+       class="hidden absolute <%= menu_align %> z-10 mt-2 min-w-[10rem] overflow-hidden rounded-md border border-hairline bg-page py-1 shadow-lg">
+    <%= yield %>
+  </div>
+</div>
